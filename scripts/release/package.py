@@ -159,12 +159,13 @@ def main() -> int:
             "The NVIDIA driver library libcuda.so is not included.\n",
             encoding="utf-8",
         )
+        cuda_arch = os.environ.get("BETELGEUSE_CUDA_ARCH", "86")
         (stage / "build-info.json").write_text(
             '{\n'
             f'  "schema_version": 1,\n  "version": "{args.version}",\n'
             f'  "commit": "{args.commit}",\n  "os": "linux",\n'
             '  "architecture": "x86_64",\n  "backend": "cuda13",\n'
-            '  "supported_gpu_architectures": ["sm_86"],\n'
+            f'  "supported_gpu_architectures": ["sm_{cuda_arch}"],\n'
             '  "model_formats": ["native-inkling-safetensors", "GGUF"]\n}\n',
             encoding="utf-8",
         )
