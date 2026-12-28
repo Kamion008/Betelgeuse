@@ -49,6 +49,7 @@ jobs:
       - name: Package verified Linux CUDA artifact
         env:
           MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+          BETELGEUSE_CUDA_ARCH: ${{ inputs.cuda_arch }}
         run: |
           mkdir -p release
           if [ -n "$MINISIGN_SECRET_KEY" ]; then
