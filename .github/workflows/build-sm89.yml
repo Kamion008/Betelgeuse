@@ -1,0 +1,22 @@
+name: Build Betelgeuse SM89 (RTX 4070)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/betelgeuse-build.yml
+    with:
+      version: "0.10.1"
+      cuda_arch: "89"
+
+  package:
+    needs: build
+    uses: ./.github/workflows/betelgeuse-package.yml
+    with:
+      version: "0.10.1"
+      cuda_arch: "89"
